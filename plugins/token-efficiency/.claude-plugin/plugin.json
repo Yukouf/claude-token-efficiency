@@ -1,0 +1,14 @@
+{
+  "name": "token-efficiency",
+  "displayName": "Token Efficiency",
+  "version": "2.2.0",
+  "description": "Execution guidance for Claude Code: targeted exploration, bounded tool output with preserved exit status, evidence-driven retries and compact session handover.",
+  "author": {
+    "name": "Yukouf",
+    "url": "https://github.com/Yukouf"
+  },
+  "homepage": "https://github.com/Yukouf/claude-token-efficiency",
+  "repository": "https://github.com/Yukouf/claude-token-efficiency",
+  "license": "MIT",
+  "keywords": ["tokens", "context", "efficiency", "logs", "retries"]
+}

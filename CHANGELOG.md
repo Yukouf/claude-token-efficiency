@@ -1,5 +1,15 @@
 # Changelog
 
+## v2.2.0
+
+- Package as a Claude Code plugin with a marketplace: one-command install, and only the skill folder lands in the plugin cache.
+- Tighten `SKILL.md` (about 25% shorter): keep exit-status preservation, failure classification and handover; drop guidance Claude Code already follows by default.
+- Add a pilot A/B benchmark harness (`benchmarks/run.sh`, `bench.py`) with three frozen tasks and acceptance checks kept outside the agent's workspace.
+- Convert illustrations to WebP (8.1 MB → 0.65 MB) and remove the unused SVG banner.
+- Add the MIT license and a validation workflow (plugin manifests, skill frontmatter, links, image sizes, shell scripts).
+
+No runtime savings have been experimentally established.
+
 ## v2.1.0
 
 - Narrow discovery to unfamiliar repositories, large outputs and repeated-work problems.

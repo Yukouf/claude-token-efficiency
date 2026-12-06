@@ -1,0 +1,15 @@
+{
+  "name": "yukouf-skills",
+  "description": "Claude Code skills by Yukouf",
+  "owner": {
+    "name": "Yukouf",
+    "url": "https://github.com/Yukouf"
+  },
+  "plugins": [
+    {
+      "name": "token-efficiency",
+      "source": "./plugins/token-efficiency",
+      "description": "Targeted exploration, bounded tool output, evidence-driven retries and compact session handover."
+    }
+  ]
+}
