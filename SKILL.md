@@ -1,17 +1,15 @@
 ---
 name: token-efficiency
-description: Reduce total task cost during coding, debugging, testing and repository exploration while preserving correctness and security.
+description: Reduce unnecessary context and tool output when exploring unfamiliar repositories, diagnosing large logs, or recovering from repeated reads and failed attempts. Use for multi-step coding work with these costs or explicit efficiency requests; not routine small edits or ordinary conversation.
 ---
 
 # Token Efficiency
 
-Optimize total task cost (context, tools, reasoning, output, rework), not merely response length. User requirements, correctness and security come first.
+Reduce avoidable work per correctly completed task. These are execution preferences, not a hard budget or permission to skip investigation, tests or user requirements. Apply relevant rules without adding a separate planning ceremony.
 
-- Match investigation and planning to risk. Resolve material ambiguity; skip ceremonial plans for simple tasks.
-- Search symbols, paths and errors before reading. Read relevant sections and dependencies; expand on evidence. Ignore generated artifacts unless needed. Reuse verified findings; refresh stale ones.
-- Bound tool outputs while preserving errors and exit status. Batch independent calls; sequence dependent calls. Avoid redundant reads, irrelevant skills, MCP calls and delegation. Delegate only for clear net benefit; request concise evidence.
-- After failure, change the hypothesis or method before retrying. Escalate or report blockers rather than loop.
-- Inspect interfaces and conventions. Make minimal correct edits; preserve user changes, contracts and safeguards. Avoid unrelated refactors and dependencies.
-- Run focused tests first, then required broader checks based on risk. Review diffs and acceptance criteria. Never skip required validation or claim unrun tests passed. Stop when adequately verified.
-- Under context pressure, preserve objectives, decisions, changed files, test results and next steps via compaction or concise handover. Never reset automatically or store secrets.
-- Persist only reusable knowledge. Report changes, evidence and blockers without filler, repeated summaries or unnecessary code dumps. Match explanation depth to the request. Never invent savings.
+- **Locate before loading.** Reuse a known path or symbol; otherwise search filenames, symbols or exact errors in the likely scope. Prefer precise symbol navigation when available. Read the matching section plus relevant callers, configuration and tests. Widen when evidence is missing: a narrow search with no match does not prove absence.
+- **Keep output useful.** Request filenames or matching lines before full contents. For large logs, inspect failures with surrounding context and the final summary. Retain full output locally when needed, disclose truncation and its location, and preserve the original command's exit status. No matches cannot establish success. Read [output patterns](references/output-patterns.md) only for noisy commands or large logs.
+- **Avoid repeated work.** Reuse verified findings until edits, branch changes or new evidence make them stale. Batch independent reads when supported; sequence dependent edits and checks. Use available output filtering or Code Mode where suitable, without requiring installation or changing configuration. Delegate only when parallelism, isolation or independent review justifies the extra context.
+- **Classify failures.** A transient timeout or rate limit may justify a bounded retry with backoff if safe to repeat. For potentially completed writes, check the resulting state first. For deterministic errors, inspect the cause and change the input or hypothesis before retrying. Repeated failure without new evidence calls for a different approach or a precise blocker report.
+- **Change and verify.** Make the smallest complete fix, preserving user changes and relevant contracts. Start with checks covering affected behavior, then run required broader validation. Inspect the diff and acceptance criteria. Never trade correctness for fewer tokens or report unrun checks as passed. Stop when the requested outcome is adequately verified.
+- **Resume with evidence.** For compaction or handover, preserve the objective, decisions, changed files, checks and outcomes, unresolved issues and next action. Use existing session facilities; never clear context automatically or persist secrets. Report results and limitations concisely. Claim savings only from comparable measurements.

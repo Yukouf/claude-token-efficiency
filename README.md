@@ -6,7 +6,7 @@
 
 > Un skill léger pour Claude Code qui vise à limiter les lectures inutiles, les sorties de terminal volumineuses et les tentatives répétitives, sans sacrifier la qualité du code, les tests ou la sécurité.
 
-![Version](https://img.shields.io/badge/version-2.0-e1a080) ![Claude Code](https://img.shields.io/badge/Claude-Code-333333) ![Windows](https://img.shields.io/badge/Windows-Linux%20%2F%20macOS%20%2F%20WSL-0078D4) ![Benchmark](https://img.shields.io/badge/benchmark-pending-lightgrey)
+![Version](https://img.shields.io/badge/version-2.1-e1a080) ![Claude Code](https://img.shields.io/badge/Claude-Code-333333) ![Windows](https://img.shields.io/badge/Windows-Linux%20%2F%20macOS%20%2F%20WSL-0078D4) ![Benchmark](https://img.shields.io/badge/benchmark-pending-lightgrey)
 
 ---
 
@@ -58,7 +58,7 @@ flowchart TD
 
 - **Contexte :** privilégier les recherches ciblées et réutiliser les informations vérifiées.
 - **Outils :** limiter les sorties volumineuses et les appels redondants.
-- **Debug :** éviter les boucles de tentatives identiques.
+- **Debug :** distinguer les erreurs temporaires, les échecs déterministes et les écritures dont le résultat est incertain.
 - **Code :** préserver les modifications existantes et éviter les refactorings inutiles.
 - **Tests :** adapter la vérification aux risques, sans supprimer les tests nécessaires.
 - **Sessions longues :** conserver les décisions, résultats et prochaines étapes avant une compaction ou un transfert de contexte.
@@ -66,6 +66,8 @@ flowchart TD
 <p align="center"><img src="assets/session-checkpoint.png" alt="Relais entre deux sessions : transmettre décisions, fichiers modifiés, résultats vérifiés et prochaines étapes" width="100%"></p>
 
 <p align="center"><sub>Préparer une passation compacte : décisions, fichiers modifiés, résultats vérifiés et prochaines étapes. La nouvelle session reprend à partir de ces éléments ; tout l’historique n’est pas recopié.</sub></p>
+
+Les [exemples de recherche et de filtrage](references/output-patterns.md) sont chargés seulement pour les sorties volumineuses. Le skill cible surtout les dépôts inconnus, les gros logs et le travail répétitif ; une petite modification connue ne nécessite pas son activation. Il ne modifie aucun réglage de Claude Code.
 
 ## Installation
 
@@ -105,8 +107,8 @@ applique une correction ciblée et vérifie les tests concernés.
 Pour encourager son utilisation automatique sur les tâches pertinentes, ajoute à ton fichier global `~/.claude/CLAUDE.md` (ou `$HOME\.claude\CLAUDE.md` sous Windows) :
 
 ```markdown
-Apply the token-efficiency skill when appropriate for coding,
-debugging, testing and repository exploration.
+Apply token-efficiency when exploring unfamiliar repositories, diagnosing
+large logs, or recovering from repeated reads and failed attempts.
 ```
 
 L'activation automatique reste à la discrétion de Claude ; la commande explicite est préférable pour un test contrôlé.
@@ -115,7 +117,7 @@ L'activation automatique reste à la discrétion de Claude ; la commande explici
 
 | Élément | Statut |
 |---|---|
-| Skill V2 et documentation | Disponibles |
+| Skill V2.1 et documentation | Disponibles |
 | Protocole de comparaison A/B | Disponible |
 | Réduction réelle des tokens sur Claude Code | Non mesurée |
 | Économie sur les quotas d'abonnement | Non démontrée |
@@ -147,6 +149,7 @@ claude-token-efficiency/
 ├── README.md
 ├── README_en.md
 ├── CHANGELOG.md
+├── references/output-patterns.md
 ├── assets/
 │   ├── banner-pixel.png
 │   ├── context-search.png

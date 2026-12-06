@@ -6,7 +6,7 @@
 
 > A lightweight Claude Code skill designed to reduce unnecessary file reads, oversized terminal outputs and repeated attempts without compromising code quality, testing or security.
 
-![Version](https://img.shields.io/badge/version-2.0-e1a080) ![Claude Code](https://img.shields.io/badge/Claude-Code-333333) ![Windows](https://img.shields.io/badge/Windows-Linux%20%2F%20macOS%20%2F%20WSL-0078D4) ![Benchmark](https://img.shields.io/badge/benchmark-pending-lightgrey)
+![Version](https://img.shields.io/badge/version-2.1-e1a080) ![Claude Code](https://img.shields.io/badge/Claude-Code-333333) ![Windows](https://img.shields.io/badge/Windows-Linux%20%2F%20macOS%20%2F%20WSL-0078D4) ![Benchmark](https://img.shields.io/badge/benchmark-pending-lightgrey)
 
 ---
 
@@ -58,7 +58,7 @@ flowchart TD
 
 - **Context:** targeted searches and reuse of verified information.
 - **Tools:** bounded outputs and fewer redundant calls.
-- **Debugging:** avoid identical retry loops.
+- **Debugging:** distinguish transient failures, deterministic errors and writes with uncertain outcomes.
 - **Code:** preserve existing changes and avoid unrelated refactors.
 - **Testing:** risk-based verification without skipping required tests.
 - **Long sessions:** preserve decisions, results and next steps before compaction or handover.
@@ -66,6 +66,8 @@ flowchart TD
 <p align="center"><img src="assets/session-checkpoint.png" alt="Session relay: transfer decisions, changed files, verified results and next steps" width="100%"></p>
 
 <p align="center"><sub>Prepare a compact handover: decisions, changed files, verified results and next steps. The new session resumes from these essentials rather than copying the entire history.</sub></p>
+
+[Search and output patterns](references/output-patterns.md) load only for noisy work. The skill primarily targets unfamiliar repositories, large logs and repeated work; a small known-file edit does not need it. It changes no Claude Code settings.
 
 ## Installation
 
@@ -105,8 +107,8 @@ make a targeted correction and run the relevant tests.
 To encourage automatic use on relevant tasks, add this to your global `~/.claude/CLAUDE.md` (or `$HOME\.claude\CLAUDE.md` on Windows):
 
 ```markdown
-Apply the token-efficiency skill when appropriate for coding,
-debugging, testing and repository exploration.
+Apply token-efficiency when exploring unfamiliar repositories, diagnosing
+large logs, or recovering from repeated reads and failed attempts.
 ```
 
 Automatic invocation remains at Claude's discretion; explicit invocation is preferable for controlled tests.
@@ -115,7 +117,7 @@ Automatic invocation remains at Claude's discretion; explicit invocation is pref
 
 | Item | Status |
 |---|---|
-| V2 skill and documentation | Available |
+| V2.1 skill and documentation | Available |
 | A/B comparison protocol | Available |
 | Actual Claude Code token reduction | Not measured |
 | Subscription quota savings | Not demonstrated |
@@ -147,6 +149,7 @@ claude-token-efficiency/
 ├── README.md
 ├── README_en.md
 ├── CHANGELOG.md
+├── references/output-patterns.md
 ├── assets/
 │   ├── banner-pixel.png
 │   ├── context-search.png
