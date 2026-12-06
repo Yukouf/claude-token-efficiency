@@ -20,9 +20,9 @@ A skill is an instruction file Claude Code can load to guide its behavior. This 
 
 ## The problem
 
-<p align="center"><img src="assets/context-search.png" alt="Find useful context" width="100%"></p>
+<p align="center"><img src="assets/context-search.png" alt="Targeted directory search: select one relevant function while leaving other files available" width="100%"></p>
 
-<p align="center"><sub>Read everything or locate the relevant sections: the skill encourages the latter. An illustration of intended behavior, not measured savings.</sub></p>
+<p align="center"><sub>Follow relevant branches, locate the target function, then read the context it needs. Other files remain available if the investigation must expand. Intended behavior, not measured savings.</sub></p>
 
 Tokens represent instructions, code, conversation history and model responses, among other things. Unnecessary context can increase consumption. Shorter answers alone are not enough.
 
@@ -38,9 +38,9 @@ These are intended behaviors, not measured outcomes.
 
 ## How it works
 
-<p align="center"><img src="assets/workflow.png" alt="Search, read, edit, verify" width="100%"></p>
+<p align="center"><img src="assets/workflow.png" alt="Repair line: locate a defect, inspect it, change one component and test the result" width="100%"></p>
 
-<p align="center"><sub>Search → read relevant context → make a targeted edit → verify. If the result is unsatisfactory, revise the hypothesis before trying again.</sub></p>
+<p align="center"><sub>Locate the defect → inspect its context → change only the affected part → test. A failed check leads back to investigation; a verified result allows the task to finish.</sub></p>
 
 ```mermaid
 flowchart TD
@@ -63,9 +63,9 @@ flowchart TD
 - **Testing:** risk-based verification without skipping required tests.
 - **Long sessions:** preserve decisions, results and next steps before compaction or handover.
 
-<p align="center"><img src="assets/session-checkpoint.png" alt="Prepare to resume a session" width="100%"></p>
+<p align="center"><img src="assets/session-checkpoint.png" alt="Session relay: transfer decisions, changed files, verified results and next steps" width="100%"></p>
 
-<p align="center"><sub>For long sessions, preserve decisions, verified results and next steps before compaction or handover.</sub></p>
+<p align="center"><sub>Prepare a compact handover: decisions, changed files, verified results and next steps. The new session resumes from these essentials rather than copying the entire history.</sub></p>
 
 ## Installation
 

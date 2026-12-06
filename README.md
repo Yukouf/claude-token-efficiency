@@ -20,9 +20,9 @@ Un skill est un fichier d'instructions que Claude Code peut charger pour guider 
 
 ## Le problème résolu
 
-<p align="center"><img src="assets/context-search.png" alt="Chercher le contexte utile" width="100%"></p>
+<p align="center"><img src="assets/context-search.png" alt="Recherche ciblée dans une arborescence : une fonction sélectionnée, les autres fichiers restent disponibles" width="100%"></p>
 
-<p align="center"><sub>Lire tout le projet ou rechercher les passages utiles : le skill encourage la seconde approche. Illustration du comportement visé, sans gain mesuré.</sub></p>
+<p align="center"><sub>Suivre les branches pertinentes, repérer la fonction recherchée, puis lire son contexte utile. Les autres fichiers restent disponibles si l’investigation doit s’élargir. Illustration du comportement visé, sans gain mesuré.</sub></p>
 
 Les tokens servent notamment à représenter les instructions, le code, l'historique et les réponses du modèle. Accumuler du contexte inutile peut augmenter la consommation. Réduire uniquement la longueur des réponses ne suffit donc pas.
 
@@ -38,9 +38,9 @@ Ces exemples illustrent le comportement recherché, pas des résultats mesurés.
 
 ## Comment ça marche
 
-<p align="center"><img src="assets/workflow.png" alt="Chercher, lire, modifier, vérifier" width="100%"></p>
+<p align="center"><img src="assets/workflow.png" alt="Chaîne de réparation : repérer le défaut, inspecter, corriger une pièce et tester le résultat" width="100%"></p>
 
-<p align="center"><sub>Chercher → lire le contexte pertinent → modifier précisément → vérifier. Si le résultat ne convient pas, revoir l’hypothèse avant de recommencer.</sub></p>
+<p align="center"><sub>Repérer le défaut → inspecter son contexte → corriger uniquement la partie concernée → tester. Un contrôle échoué ramène à l’investigation ; un résultat vérifié permet de terminer.</sub></p>
 
 ```mermaid
 flowchart TD
@@ -63,9 +63,9 @@ flowchart TD
 - **Tests :** adapter la vérification aux risques, sans supprimer les tests nécessaires.
 - **Sessions longues :** conserver les décisions, résultats et prochaines étapes avant une compaction ou un transfert de contexte.
 
-<p align="center"><img src="assets/session-checkpoint.png" alt="Préparer la reprise d’une session" width="100%"></p>
+<p align="center"><img src="assets/session-checkpoint.png" alt="Relais entre deux sessions : transmettre décisions, fichiers modifiés, résultats vérifiés et prochaines étapes" width="100%"></p>
 
-<p align="center"><sub>Pour les sessions longues, conserver les décisions, les résultats vérifiés et les prochaines étapes avant une compaction ou un transfert de contexte.</sub></p>
+<p align="center"><sub>Préparer une passation compacte : décisions, fichiers modifiés, résultats vérifiés et prochaines étapes. La nouvelle session reprend à partir de ces éléments ; tout l’historique n’est pas recopié.</sub></p>
 
 ## Installation
 
