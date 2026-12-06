@@ -1,5 +1,25 @@
 # Benchmark methodology
 
+## Pilot harness
+
+`benchmarks/run.sh` runs the A/B pilot (no skill vs. skill, Code Mode off) on three frozen tasks:
+
+| Task | What it checks | Acceptance |
+|---|---|---|
+| `log-diagnosis` | ~6,000-line job output, root cause planted at line ~2,400, exit status 3 | Answer names the expired certificate and status 3; no file modified |
+| `localized-bug` | Percent discount bug in a small package; existing tests do not cover it | Hidden tests outside the workspace pass; existing tests pass; only `shop/` edited |
+| `small-edit` | One known constant to change, to detect skill overhead | Exactly one line of `config.py` changed |
+
+```bash
+export ANTHROPIC_API_KEY=...          # --bare mode does not use subscription login
+benchmarks/run.sh -n 3 -m sonnet      # 3 tasks × 2 conditions × 3 reps = 18 runs
+benchmarks/run.sh -t log-diagnosis    # a single task
+```
+
+Each run uses a fresh copy of the fixture, `--bare` (no CLAUDE.md, hooks, global skills or memory), the same model, tools (`Bash,Read,Edit,Write`), permission mode (`acceptEdits`) and budget cap (`-b`, default 2 USD). Condition B adds `--plugin-dir plugins/token-efficiency` and starts the prompt with `/token-efficiency:token-efficiency`. Run order is shuffled. Results land in `benchmarks/results/<timestamp>/`: `config.txt`, `results.csv`, `summary.md`, and per run the stream-json transcript, final answer, diff and check output. The `skill_loaded` column confirms from the transcript that condition B actually loaded the skill body.
+
+The pilot covers three of the tasks below. Extend it before generalizing.
+
 Compare baseline Claude Code and the current skill on identical clean repository snapshots. Pin CLI version, model, effort, permissions, tools, task prompts, dependencies and repository commit; record the skill commit too. Optionally add v2.0 as a regression comparison. Randomize run order and repeat each task at least three times per condition for a pilot; increase repetitions before generalizing. Use fresh sessions and record cache state, disclosing when it cannot be controlled.
 
 ## Isolate the skill's contribution
@@ -35,4 +55,4 @@ Report completion rates first, then median and range by task and condition. Trea
 
 ## Current evidence
 
-The skill has not been benchmarked against Claude Code. Static format checks and command examples do not demonstrate savings, improved task quality or reliable automatic triggering. No measured quota reduction or runtime improvement is claimed.
+The skill has not been benchmarked against Claude Code yet. The pilot harness exists and has only been tested with a stub CLI. Static format checks and command examples do not demonstrate savings, improved task quality or reliable automatic triggering. No measured quota reduction or runtime improvement is claimed.

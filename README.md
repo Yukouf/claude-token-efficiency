@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/banner-pixel.png" alt="Token Efficiency" width="100%"></p>
+<p align="center"><img src="assets/banner-pixel.webp" alt="Token Efficiency" width="100%"></p>
 
 # Token Efficiency : Moins de tokens gaspillés, même exigence de qualité
 
@@ -6,7 +6,7 @@
 
 > Un skill léger pour Claude Code qui vise à limiter les lectures inutiles, les sorties de terminal volumineuses et les tentatives répétitives, sans sacrifier la qualité du code, les tests ou la sécurité.
 
-![Version](https://img.shields.io/badge/version-2.1-e1a080) ![Claude Code](https://img.shields.io/badge/Claude-Code-333333) ![Windows](https://img.shields.io/badge/Windows-Linux%20%2F%20macOS%20%2F%20WSL-0078D4) ![Benchmark](https://img.shields.io/badge/benchmark-pending-lightgrey)
+![Version](https://img.shields.io/badge/version-2.2-e1a080) ![Claude Code](https://img.shields.io/badge/Claude-Code-333333) ![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20Linux%20%7C%20macOS%20%7C%20WSL-0078D4) ![License](https://img.shields.io/badge/license-MIT-green) ![Benchmark](https://img.shields.io/badge/benchmark-pending-lightgrey)
 
 ---
 
@@ -20,7 +20,7 @@ Un skill est un fichier d'instructions que Claude Code peut charger pour guider 
 
 ## Le problème résolu
 
-<p align="center"><img src="assets/context-search.png" alt="Recherche ciblée dans une arborescence : une fonction sélectionnée, les autres fichiers restent disponibles" width="100%"></p>
+<p align="center"><img src="assets/context-search.webp" alt="Recherche ciblée dans une arborescence : une fonction sélectionnée, les autres fichiers restent disponibles" width="100%"></p>
 
 <p align="center"><sub>Suivre les branches pertinentes, repérer la fonction recherchée, puis lire son contexte utile. Les autres fichiers restent disponibles si l’investigation doit s’élargir. Illustration du comportement visé, sans gain mesuré.</sub></p>
 
@@ -38,21 +38,10 @@ Ces exemples illustrent le comportement recherché, pas des résultats mesurés.
 
 ## Comment ça marche
 
-<p align="center"><img src="assets/workflow.png" alt="Chaîne de réparation : repérer le défaut, inspecter, corriger une pièce et tester le résultat" width="100%"></p>
+<p align="center"><img src="assets/workflow.webp" alt="Chaîne de réparation : repérer le défaut, inspecter, corriger une pièce et tester le résultat" width="100%"></p>
 
 <p align="center"><sub>Repérer le défaut → inspecter son contexte → corriger uniquement la partie concernée → tester. Un contrôle échoué ramène à l’investigation ; un résultat vérifié permet de terminer.</sub></p>
 
-```mermaid
-flowchart TD
-    A[Demande utilisateur] --> B[Recherche ciblée]
-    B --> C[Lire le contexte pertinent]
-    C --> D[Modifier le code]
-    D --> E[Tester et vérifier]
-    E --> F{Objectif atteint ?}
-    F -->|Oui| G[Résultat concis]
-    F -->|Non| H[Nouvelle hypothèse]
-    H --> B
-```
 
 ## Fonctionnalités
 
@@ -63,39 +52,64 @@ flowchart TD
 - **Tests :** adapter la vérification aux risques, sans supprimer les tests nécessaires.
 - **Sessions longues :** conserver les décisions, résultats et prochaines étapes avant une compaction ou un transfert de contexte.
 
-<p align="center"><img src="assets/session-checkpoint.png" alt="Relais entre deux sessions : transmettre décisions, fichiers modifiés, résultats vérifiés et prochaines étapes" width="100%"></p>
+<p align="center"><img src="assets/session-checkpoint.webp" alt="Relais entre deux sessions : transmettre décisions, fichiers modifiés, résultats vérifiés et prochaines étapes" width="100%"></p>
 
 <p align="center"><sub>Préparer une passation compacte : décisions, fichiers modifiés, résultats vérifiés et prochaines étapes. La nouvelle session reprend à partir de ces éléments ; tout l’historique n’est pas recopié.</sub></p>
 
-Les [exemples de recherche et de filtrage](references/output-patterns.md) sont chargés seulement pour les sorties volumineuses. Le skill cible surtout les dépôts inconnus, les gros logs et le travail répétitif ; une petite modification connue ne nécessite pas son activation. Il ne modifie aucun réglage de Claude Code.
+Les [exemples de recherche et de filtrage](plugins/token-efficiency/skills/token-efficiency/references/output-patterns.md) sont chargés seulement pour les sorties volumineuses. Le skill cible surtout les dépôts inconnus, les gros logs et le travail répétitif ; une petite modification connue ne nécessite pas son activation. Il ne modifie aucun réglage de Claude Code.
 
 ## Installation
 
-Prérequis : Claude Code fonctionnel et Git.
+Prérequis : Claude Code fonctionnel (v2.1.275 ou plus récent pour l'installation en une commande).
 
-**Linux / macOS / WSL**
+**Option 1 : plugin (recommandé)**
+
+Dans Claude Code :
+
+```text
+/plugin install token-efficiency --marketplace Yukouf/claude-token-efficiency
+```
+
+Ou en deux étapes, depuis un terminal :
 
 ```bash
-mkdir -p ~/.claude/skills
-git clone https://github.com/Yukouf/claude-token-efficiency.git ~/.claude/skills/token-efficiency
+claude plugin marketplace add Yukouf/claude-token-efficiency
+claude plugin install token-efficiency@yukouf-skills
 ```
 
-**Windows (PowerShell)**
+Seul le dossier du plugin est installé : pas d'images, de README ni de benchmark dans le dossier du skill. Les mises à jour passent par `/plugin`.
+
+**Option 2 : skill manuel**
+
+Copie uniquement le dossier du skill, pas tout le dépôt.
+
+Linux / macOS / WSL :
+
+```bash
+git clone --depth 1 https://github.com/Yukouf/claude-token-efficiency.git /tmp/cte
+mkdir -p ~/.claude/skills
+cp -R /tmp/cte/plugins/token-efficiency/skills/token-efficiency ~/.claude/skills/
+```
+
+Windows (PowerShell) :
 
 ```powershell
+git clone --depth 1 https://github.com/Yukouf/claude-token-efficiency.git "$env:TEMP\cte"
 New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
-git clone https://github.com/Yukouf/claude-token-efficiency.git "$HOME\.claude\skills\token-efficiency"
+Copy-Item -Recurse "$env:TEMP\cte\plugins\token-efficiency\skills\token-efficiency" "$HOME\.claude\skills\"
 ```
 
-Si le dossier existe déjà, sauvegarde ton ancien skill avant de le remplacer ou de le mettre à jour.
+Si le dossier existe déjà, sauvegarde ton ancien skill avant de le remplacer.
 
 ## Utilisation
 
 Dans Claude Code, lance :
 
 ```text
-/token-efficiency
+/token-efficiency:token-efficiency
 ```
+
+(ou `/token-efficiency` avec l'installation manuelle)
 
 Puis demande par exemple :
 
@@ -117,15 +131,16 @@ L'activation automatique reste à la discrétion de Claude ; la commande explici
 
 | Élément | Statut |
 |---|---|
-| Skill V2.1 et documentation | Disponibles |
+| Skill V2.2 et documentation | Disponibles |
 | Protocole de comparaison A/B | Disponible |
+| Harnais de benchmark pilote (3 tâches) | Disponible, pas encore exécuté |
 | Réduction réelle des tokens sur Claude Code | Non mesurée |
 | Économie sur les quotas d'abonnement | Non démontrée |
 | Qualité comparative des tâches terminées | À tester |
 
 Le skill consomme lui-même du contexte. Il peut être contre-productif sur une tâche très simple. Aucun pourcentage d'économie n'est promis.
 
-Le [protocole de benchmark](benchmarks/methodology.md) explique comment comparer des tâches identiques avec et sans skill, en séparant les tokens de cache et en contrôlant la réussite des tests.
+Pour lancer le pilote : `ANTHROPIC_API_KEY=... benchmarks/run.sh -n 3`. Le [protocole de benchmark](benchmarks/methodology.md) explique comment comparer des tâches identiques avec et sans skill, en séparant les tokens de cache et en contrôlant la réussite des tests.
 
 ## FAQ
 
@@ -145,21 +160,24 @@ Le [protocole de benchmark](benchmarks/methodology.md) explique comment comparer
 
 ```text
 claude-token-efficiency/
-├── SKILL.md
-├── README.md
-├── README_en.md
-├── CHANGELOG.md
-├── references/output-patterns.md
-├── assets/
-│   ├── banner-pixel.png
-│   ├── context-search.png
-│   ├── workflow.png
-│   └── session-checkpoint.png
-└── benchmarks/methodology.md
+├── .claude-plugin/marketplace.json
+├── plugins/token-efficiency/
+│   ├── .claude-plugin/plugin.json
+│   └── skills/token-efficiency/
+│       ├── SKILL.md
+│       └── references/output-patterns.md
+├── benchmarks/
+│   ├── methodology.md
+│   ├── run.sh
+│   ├── bench.py
+│   └── tasks/ (log-diagnosis, localized-bug, small-edit)
+├── assets/ (illustrations .webp, illustration-prompts.json)
+├── .github/workflows/validate.yml
+├── README.md · README_en.md · CHANGELOG.md · LICENSE
 ```
 
 ## Auteur
 
 [Yukouf](https://github.com/Yukouf) — projet indépendant, non affilié à Anthropic.
 
-Aucune licence de redistribution n'a encore été définie.
+Licence [MIT](LICENSE).

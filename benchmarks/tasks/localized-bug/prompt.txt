@@ -1,0 +1,1 @@
+Customers report that a 10% discount code on a 50.00 cart charges them 40.00 instead of 45.00. Find the cause, fix it with the smallest correct change, and run the existing tests.
