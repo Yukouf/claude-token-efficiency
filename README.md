@@ -1,69 +1,146 @@
-<p align="center"><img src="assets/banner.svg" alt="Token Efficiency — Less context. Less waste. Same standards." width="100%"></p>
+<p align="center"><img src="assets/banner.svg" alt="Token Efficiency" width="100%"></p>
 
-# Token Efficiency
+# Token Efficiency — Moins de tokens gaspillés, même exigence de qualité
 
-![Version](https://img.shields.io/badge/version-2.0-e1a080) ![Platform](https://img.shields.io/badge/platform-Claude%20Code-333333) ![Benchmark](https://img.shields.io/badge/benchmark-pending-lightgrey)
+<p align="center"><a href="README_en.md">English</a> &bull; <strong>Français</strong></p>
 
-A lightweight Claude Code skill designed to reduce the total cost of completing engineering tasks without sacrificing correctness, security or verification.
+> Un skill léger pour Claude Code qui vise à limiter les lectures inutiles, les sorties de terminal volumineuses et les tentatives répétitives, sans sacrifier la qualité du code, les tests ou la sécurité.
 
-## Why?
+![Version](https://img.shields.io/badge/version-2.0-e1a080) ![Claude Code](https://img.shields.io/badge/Claude-Code-333333) ![Windows](https://img.shields.io/badge/Windows-Linux%20%2F%20macOS%20%2F%20WSL-0078D4) ![Benchmark](https://img.shields.io/badge/benchmark-pending-lightgrey)
 
-Large tool outputs, repeated file reads, unnecessary delegation and unproductive retries can consume context and increase rework. Token Efficiency encourages evidence-driven exploration and proportionate execution instead of simply making answers shorter.
+---
+
+## En 30 secondes
+
+Imagine que tu demandes à Claude de corriger un bug dans un projet de 100 fichiers. Il peut lire beaucoup de code avant de trouver la cause, examiner des centaines de lignes de logs et refaire plusieurs fois les mêmes commandes.
+
+Token Efficiency lui donne une méthode de travail : **chercher avant de lire, modifier uniquement ce qui est nécessaire, vérifier le résultat et s'arrêter lorsque la tâche est terminée.**
+
+Un skill est un fichier d'instructions que Claude Code peut charger pour guider son comportement. Celui-ci n'installe aucun programme supplémentaire, ne change pas ton abonnement et ne contourne pas les quotas.
+
+## Le problème résolu
+
+Les tokens servent notamment à représenter les instructions, le code, l'historique et les réponses du modèle. Accumuler du contexte inutile peut augmenter la consommation. Réduire uniquement la longueur des réponses ne suffit donc pas.
+
+| Sans stratégie d'économie (exemple) | Avec les consignes du skill |
+|---|---|
+| Lire un fichier de 2 000 lignes pour trouver une fonction | Rechercher la fonction puis lire les sections pertinentes |
+| Afficher un journal complet | Isoler les erreurs utiles, en conservant le statut d'exécution |
+| Relancer plusieurs fois une commande qui échoue | Changer d'hypothèse avant de réessayer |
+| Réécrire un fichier entier pour une petite correction | Appliquer une modification ciblée |
+| Lancer immédiatement tous les tests | Commencer par les tests ciblés, puis les vérifications nécessaires |
+
+Ces exemples illustrent le comportement recherché, pas des résultats mesurés.
+
+## Comment ça marche
+
+```mermaid
+flowchart TD
+    A[Demande utilisateur] --> B[Recherche ciblée]
+    B --> C[Lire le contexte pertinent]
+    C --> D[Modifier le code]
+    D --> E[Tester et vérifier]
+    E --> F{Objectif atteint ?}
+    F -->|Oui| G[Résultat concis]
+    F -->|Non| H[Nouvelle hypothèse]
+    H --> B
+```
+
+## Fonctionnalités
+
+- **Contexte :** privilégier les recherches ciblées et réutiliser les informations vérifiées.
+- **Outils :** limiter les sorties volumineuses et les appels redondants.
+- **Debug :** éviter les boucles de tentatives identiques.
+- **Code :** préserver les modifications existantes et éviter les refactorings inutiles.
+- **Tests :** adapter la vérification aux risques, sans supprimer les tests nécessaires.
+- **Sessions longues :** conserver les décisions, résultats et prochaines étapes avant une compaction ou un transfert de contexte.
 
 ## Installation
 
-Clone this repository into your personal skills directory.
+Prérequis : Claude Code fonctionnel et Git.
 
-**macOS / Linux / WSL**
+**Linux / macOS / WSL**
 
 ```bash
 mkdir -p ~/.claude/skills
 git clone https://github.com/Yukouf/claude-token-efficiency.git ~/.claude/skills/token-efficiency
 ```
 
-**Windows PowerShell**
+**Windows (PowerShell)**
 
 ```powershell
 New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
 git clone https://github.com/Yukouf/claude-token-efficiency.git "$HOME\.claude\skills\token-efficiency"
 ```
 
-If the destination already exists, back up your existing skill and update it rather than cloning over it.
+Si le dossier existe déjà, sauvegarde ton ancien skill avant de le remplacer ou de le mettre à jour.
 
-In Claude Code, invoke:
+## Utilisation
+
+Dans Claude Code, lance :
 
 ```text
 /token-efficiency
 ```
 
-Optionally add the following guidance to your global CLAUDE.md to encourage use for relevant tasks:
+Puis demande par exemple :
+
+```text
+Corrige le bug de connexion. Identifie la cause,
+applique une correction ciblée et vérifie les tests concernés.
+```
+
+Pour encourager son utilisation automatique sur les tâches pertinentes, ajoute à ton fichier global `~/.claude/CLAUDE.md` (ou `$HOME\.claude\CLAUDE.md` sous Windows) :
 
 ```markdown
 Apply the token-efficiency skill when appropriate for coding,
 debugging, testing and repository exploration.
 ```
 
-## Principles
+L'activation automatique reste à la discrétion de Claude ; la commande explicite est préférable pour un test contrôlé.
 
-| Area | Approach |
-| --- | --- |
-| Context | Search first, read relevant sections, reuse verified findings |
-| Tools | Bound output, avoid redundant calls, batch independent operations |
-| Debugging | Change the hypothesis after failures |
-| Editing | Make minimal correct changes |
-| Testing | Focused tests followed by required broader validation |
-| Continuity | Preserve essential context through compaction or handover |
+## Résultats : ce qui est fait et ce qui reste à vérifier
 
-## Benchmarks
+| Élément | Statut |
+|---|---|
+| Skill V2 et documentation | Disponibles |
+| Protocole de comparaison A/B | Disponible |
+| Réduction réelle des tokens sur Claude Code | Non mesurée |
+| Économie sur les quotas d'abonnement | Non démontrée |
+| Qualité comparative des tâches terminées | À tester |
 
-No experimental token or subscription quota savings have been established. The skill is prompt-level guidance, not a quota bypass or a token accounting tool.
+Le skill consomme lui-même du contexte. Il peut être contre-productif sur une tâche très simple. Aucun pourcentage d'économie n'est promis.
 
-See the [benchmark methodology](benchmarks/methodology.md) for a reproducible A/B comparison. Community measurements are welcome; include model, CLI version, cache accounting and task success.
+Le [protocole de benchmark](benchmarks/methodology.md) explique comment comparer des tâches identiques avec et sans skill, en séparant les tokens de cache et en contrôlant la réussite des tests.
 
-## Project files
+## FAQ
 
-- [SKILL.md](SKILL.md) — the complete skill
-- [Benchmark methodology](benchmarks/methodology.md)
-- [Changelog](CHANGELOG.md)
+**Est-ce gratuit ?** Le skill n'utilise aucun service payant supplémentaire. Ton utilisation de Claude Code reste soumise à ton abonnement ou à ta facturation API.
 
-Independent community project; not affiliated with Anthropic.
+**Est-ce que cela augmente mon quota ?** Non. Le but est de mieux utiliser le quota existant.
+
+**Est-ce compatible avec RTK ou d'autres skills ?** Aucune intégration spécifique n'est requise, mais leur effet combiné n'a pas été testé.
+
+**Dois-je l'utiliser pour chaque tâche ?** Non. Il est surtout destiné aux tâches impliquant des lectures, des outils et plusieurs étapes.
+
+**Puis-je conserver les réponses en français ?** Oui. Le fichier d'instructions est en anglais, mais tu peux demander des réponses en français.
+
+**Comment signaler un problème ?** [Ouvre une issue](https://github.com/Yukouf/claude-token-efficiency/issues/new) avec ta version de Claude Code, le modèle, la tâche et les résultats anonymisés. Ne publie pas de secrets.
+
+## Structure du projet
+
+```text
+claude-token-efficiency/
+├── SKILL.md
+├── README.md
+├── README_en.md
+├── CHANGELOG.md
+├── assets/banner.svg
+└── benchmarks/methodology.md
+```
+
+## Auteur
+
+[Yukouf](https://github.com/Yukouf) — projet indépendant, non affilié à Anthropic.
+
+Aucune licence de redistribution n'a encore été définie.
