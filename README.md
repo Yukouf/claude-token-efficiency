@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/banner.svg" alt="Token Efficiency" width="100%"></p>
+<p align="center"><img src="assets/banner-pixel.png" alt="Token Efficiency" width="100%"></p>
 
 # Token Efficiency — Moins de tokens gaspillés, même exigence de qualité
 
@@ -135,7 +135,7 @@ claude-token-efficiency/
 ├── README.md
 ├── README_en.md
 ├── CHANGELOG.md
-├── assets/banner.svg
+├── assets/banner-pixel.png
 └── benchmarks/methodology.md
 ```
 
