@@ -1,6 +1,6 @@
 <p align="center"><img src="assets/banner-pixel.png" alt="Token Efficiency" width="100%"></p>
 
-# Token Efficiency — Moins de tokens gaspillés, même exigence de qualité
+# Token Efficiency : Moins de tokens gaspillés, même exigence de qualité
 
 <p align="center"><a href="README_en.md">English</a> &bull; <strong>Français</strong></p>
 
