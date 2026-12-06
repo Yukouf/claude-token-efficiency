@@ -20,6 +20,10 @@ A skill is an instruction file Claude Code can load to guide its behavior. This 
 
 ## The problem
 
+<p align="center"><img src="assets/context-search.png" alt="Find useful context" width="100%"></p>
+
+<p align="center"><sub>Read everything or locate the relevant sections: the skill encourages the latter. An illustration of intended behavior, not measured savings.</sub></p>
+
 Tokens represent instructions, code, conversation history and model responses, among other things. Unnecessary context can increase consumption. Shorter answers alone are not enough.
 
 | Without an efficiency strategy (example) | With the skill's guidance |
@@ -33,6 +37,10 @@ Tokens represent instructions, code, conversation history and model responses, a
 These are intended behaviors, not measured outcomes.
 
 ## How it works
+
+<p align="center"><img src="assets/workflow.png" alt="Search, read, edit, verify" width="100%"></p>
+
+<p align="center"><sub>Search → read relevant context → make a targeted edit → verify. If the result is unsatisfactory, revise the hypothesis before trying again.</sub></p>
 
 ```mermaid
 flowchart TD
@@ -54,6 +62,10 @@ flowchart TD
 - **Code:** preserve existing changes and avoid unrelated refactors.
 - **Testing:** risk-based verification without skipping required tests.
 - **Long sessions:** preserve decisions, results and next steps before compaction or handover.
+
+<p align="center"><img src="assets/session-checkpoint.png" alt="Prepare to resume a session" width="100%"></p>
+
+<p align="center"><sub>For long sessions, preserve decisions, verified results and next steps before compaction or handover.</sub></p>
 
 ## Installation
 
@@ -135,7 +147,11 @@ claude-token-efficiency/
 ├── README.md
 ├── README_en.md
 ├── CHANGELOG.md
-├── assets/banner-pixel.png
+├── assets/
+│   ├── banner-pixel.png
+│   ├── context-search.png
+│   ├── workflow.png
+│   └── session-checkpoint.png
 └── benchmarks/methodology.md
 ```
 

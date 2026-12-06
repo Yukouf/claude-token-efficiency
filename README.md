@@ -20,6 +20,10 @@ Un skill est un fichier d'instructions que Claude Code peut charger pour guider 
 
 ## Le problème résolu
 
+<p align="center"><img src="assets/context-search.png" alt="Chercher le contexte utile" width="100%"></p>
+
+<p align="center"><sub>Lire tout le projet ou rechercher les passages utiles : le skill encourage la seconde approche. Illustration du comportement visé, sans gain mesuré.</sub></p>
+
 Les tokens servent notamment à représenter les instructions, le code, l'historique et les réponses du modèle. Accumuler du contexte inutile peut augmenter la consommation. Réduire uniquement la longueur des réponses ne suffit donc pas.
 
 | Sans stratégie d'économie (exemple) | Avec les consignes du skill |
@@ -33,6 +37,10 @@ Les tokens servent notamment à représenter les instructions, le code, l'histor
 Ces exemples illustrent le comportement recherché, pas des résultats mesurés.
 
 ## Comment ça marche
+
+<p align="center"><img src="assets/workflow.png" alt="Chercher, lire, modifier, vérifier" width="100%"></p>
+
+<p align="center"><sub>Chercher → lire le contexte pertinent → modifier précisément → vérifier. Si le résultat ne convient pas, revoir l’hypothèse avant de recommencer.</sub></p>
 
 ```mermaid
 flowchart TD
@@ -54,6 +62,10 @@ flowchart TD
 - **Code :** préserver les modifications existantes et éviter les refactorings inutiles.
 - **Tests :** adapter la vérification aux risques, sans supprimer les tests nécessaires.
 - **Sessions longues :** conserver les décisions, résultats et prochaines étapes avant une compaction ou un transfert de contexte.
+
+<p align="center"><img src="assets/session-checkpoint.png" alt="Préparer la reprise d’une session" width="100%"></p>
+
+<p align="center"><sub>Pour les sessions longues, conserver les décisions, les résultats vérifiés et les prochaines étapes avant une compaction ou un transfert de contexte.</sub></p>
 
 ## Installation
 
@@ -135,7 +147,11 @@ claude-token-efficiency/
 ├── README.md
 ├── README_en.md
 ├── CHANGELOG.md
-├── assets/banner-pixel.png
+├── assets/
+│   ├── banner-pixel.png
+│   ├── context-search.png
+│   ├── workflow.png
+│   └── session-checkpoint.png
 └── benchmarks/methodology.md
 ```
 
